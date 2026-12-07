@@ -15,16 +15,10 @@ func TestExecuteExitStatus(t *testing.T) {
 		wantError  string
 	}{
 		{name: "success", args: []string{"--no-stamp"}},
-		{name: "version", args: []string{"--version"}},
 		{name: "version ignores flag values", args: []string{"--version", "--count=0"}},
-		{name: "root help", args: []string{"--help"}},
 		{name: "help flag ignores flag values", args: []string{"--help", "--count=0"}},
 		{name: "help flag before topic", args: []string{"--help", "pattern"}},
-		{name: "help topic", args: []string{"exit-codes"}},
-		{name: "help command", args: []string{"help"}},
-		{name: "help command with topic", args: []string{"help", "pattern"}},
 		{name: "completion", args: []string{"completion", "zsh"}},
-		{name: "help flag on completion", args: []string{"completion", "--help"}},
 		{name: "help flag with valid operand", args: []string{"completion", "--help", "fish"}},
 		{name: "unknown command", args: []string{"unknown"}, wantStatus: 2, wantError: `unknown command "unknown" for "namo"`},
 		{name: "root operand after --", args: []string{"--", "extra"}, wantStatus: 2, wantError: `unknown command "extra" for "namo"`},

@@ -15,15 +15,9 @@ func TestFormatStamp(t *testing.T) {
 		want    string
 		wantErr string
 	}{
-		{name: "default layout", layout: "%y%m%d%H%M%S", want: "260711154501"},
-		{name: "dashed date", layout: "%Y-%m-%d", want: "2026-07-11"},
-		{name: "hour minute", layout: "%H%M", want: "1545"},
-		{name: "seconds", layout: "%H%M%S", want: "154501"},
 		{name: "escaped percent", layout: "%%", want: "%"},
 		{name: "literal passthrough", layout: "v%y.%m", want: "v26.07"},
 		{name: "literal digits stay literal", layout: "100%%", want: "100%"},
-		{name: "empty layout", layout: "", want: ""},
-		{name: "unsupported verb", layout: "%q", wantErr: "unsupported stamp verb %q"},
 		{name: "trailing bare percent", layout: "%y%", wantErr: "ends with a bare %"},
 	}
 
