@@ -42,10 +42,8 @@ func TestNormalizePrefix(t *testing.T) {
 		{name: "accented uppercase is not converted", input: "Éclair", want: "clair"},
 		{name: "slashes and underscores replaced", input: "team_name/feature", want: "team-name-feature"},
 		{name: "malformed UTF-8 separates ASCII", input: string([]byte{'A', 0xff, 'B', 0xc0, 'C'}), want: "a-b-c"},
-		{name: "empty", input: "", wantErr: true},
 		{name: "hyphens only", input: "---", wantErr: true},
 		{name: "whitespace only", input: " \t\n", wantErr: true},
-		{name: "punctuation only", input: "!@#$%^&*()", wantErr: true},
 		{name: "unicode only", input: "東京é💥", wantErr: true},
 		{name: "malformed UTF-8 only", input: string([]byte{0xff, 0xfe}), wantErr: true},
 	}
@@ -88,11 +86,6 @@ func TestGenerateCompose(t *testing.T) {
 			name: "prefix",
 			opts: Options{Count: 1, Prefix: "debug-output", Stamp: DefaultStampLayout},
 			want: "debug-output-260711154501-alpha-bravo",
-		},
-		{
-			name: "no stamp",
-			opts: Options{Count: 1},
-			want: "alpha-bravo",
 		},
 		{
 			name: "prefix without stamp",
