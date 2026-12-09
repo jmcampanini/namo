@@ -1,6 +1,6 @@
 module github.com/jmcampanini/namo
 
-go 1.27.4
+go 1.27.5
 
 require (
 	charm.land/hotdiva2000 v0.0.0-20260812204011-eec4f2fb2051
