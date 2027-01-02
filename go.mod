@@ -3,7 +3,7 @@ module github.com/jmcampanini/namo
 go 1.27.5
 
 require (
-	charm.land/hotdiva2000 v0.0.0-20260812204011-eec4f2fb2051
+	charm.land/hotdiva2000 v0.0.0-20270102062912-9c5ad05e00f6
 	github.com/spf13/cobra v1.10.2
 )
 
